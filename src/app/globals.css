@@ -1,0 +1,145 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+ * Inspection Plane — Design Tokens
+ * Dark-mode default with balanced light mode counterpart.
+ */
+:root {
+  --bg: #f6f6f3;
+  --bg-elevated: #ecece6;
+  --surface: rgba(255, 255, 255, 0.78);
+  --surface-solid: #ffffff;
+  --border: #dcdfd9;
+  --border-strong: #c2c8be;
+  --text: #111318;
+  --text-muted: #5a606a;
+  --text-subtle: #6e7581;
+  --accent: #059669;
+  --accent-soft: rgba(5, 150, 105, 0.12);
+  --warn: #b45309;
+  --warn-soft: rgba(180, 83, 9, 0.12);
+  --danger: #e11d48;
+  --danger-soft: rgba(225, 29, 72, 0.12);
+  --grid-line: rgba(17, 19, 24, 0.045);
+  --ring: rgba(5, 150, 105, 0.45);
+}
+
+.dark {
+  --bg: #0a0b0d;
+  --bg-elevated: #111318;
+  --surface: rgba(18, 20, 24, 0.72);
+  --surface-solid: #121418;
+  --border: #23272f;
+  --border-strong: #323845;
+  --text: #eaecef;
+  --text-muted: #9aa3ae;
+  --text-subtle: #707986;
+  --accent: #34d399;
+  --accent-soft: rgba(52, 211, 153, 0.12);
+  --warn: #f59e0b;
+  --warn-soft: rgba(245, 158, 11, 0.12);
+  --danger: #f43f5e;
+  --danger-soft: rgba(244, 63, 94, 0.12);
+  --grid-line: rgba(234, 236, 239, 0.035);
+  --ring: rgba(52, 211, 153, 0.5);
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-bg-elevated: var(--bg-elevated);
+  --color-surface: var(--surface);
+  --color-surface-solid: var(--surface-solid);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-fg: var(--text);
+  --color-fg-muted: var(--text-muted);
+  --color-fg-subtle: var(--text-subtle);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-warn: var(--warn);
+  --color-warn-soft: var(--warn-soft);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+
+  --font-display: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--bg);
+    color: var(--text);
+  }
+
+  body {
+    background-color: var(--bg);
+    color: var(--text);
+    font-family: var(--font-sans);
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  ::selection {
+    background-color: var(--accent-soft);
+    color: var(--accent);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+}
+
+.glass-panel {
+  background-color: var(--surface);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--border);
+}
+
+.grid-backdrop {
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+html[lang="am"] body {
+  line-height: 1.65;
+}
+
+@keyframes arch-flow-pulse {
+  from {
+    stroke-dashoffset: 24;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.arch-flow-edge {
+  stroke-dasharray: 4 8;
+  animation: arch-flow-pulse 1.4s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .arch-flow-edge {
+    animation: none;
+    stroke-dasharray: none;
+  }
+}
