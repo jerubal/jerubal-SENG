@@ -82,6 +82,15 @@ const STATIC_COMMANDS: CommandEntry[] = [
     kind: "nav",
     payload: item.href,
   })),
+  {
+    id: "nav-resume",
+    group: "Navigate",
+    label: "CV / Resume",
+    hint: "/resume",
+    keywords: "cv resume curriculum vitae printable pdf view",
+    kind: "nav",
+    payload: "/resume",
+  },
   ...PROJECTS.map((project): CommandEntry => ({
     id: `proj-${project.slug}`,
     group: "Case Studies",
@@ -119,7 +128,7 @@ const STATIC_COMMANDS: CommandEntry[] = [
     id: "action-resume",
     group: "Actions",
     label: "Download Resume PDF",
-    hint: "resume.pdf",
+    hint: "Gedion-Aschalew-CV.pdf",
     keywords: "cv resume pdf download",
     kind: "resume",
   },
@@ -359,8 +368,8 @@ export function CommandMenuProvider({ children }: { children: ReactNode }) {
 
       if (cmd === "cat resume" || cmd === "resume") {
         setConsoleLog([
-          "$ cat /public/resume.pdf",
-          "Opening placeholder resume PDF (swap portfolio/public/resume.pdf with your latest CV anytime).",
+          "$ cat /public/Gedion-Aschalew-CV.pdf",
+          "Opening Gedion-Aschalew-CV.pdf (interactive version at /resume).",
         ]);
         window.open(SITE_CONFIG.resumePath, "_blank", "noopener,noreferrer");
         return true;

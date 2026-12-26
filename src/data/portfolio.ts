@@ -120,7 +120,7 @@ export const SITE_CONFIG = {
   linkedin: "https://linkedin.com/in/YirubAl",
   telegramHandle: "@hacknow11",
   telegramUrl: "https://t.me/hacknow11",
-  resumePath: "/resume.pdf",
+  resumePath: "/Gedion-Aschalew-CV.pdf",
   metaTitle: "Gedion Aschalew (Yirubal) — Full-Stack Engineer & Security Builder",
   metaDescription:
     "Portfolio of Gedion Aschalew (Yirubal): full-stack web & mobile engineer and cybersecurity enthusiast based in Mekelle, Ethiopia. Layer 7 WAF, PKI systems, Flutter, Next.js, Go, and Spring Boot.",

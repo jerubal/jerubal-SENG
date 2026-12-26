@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowDownRight, FileDown, MapPin } from "lucide-react";
+import { ArrowDownRight, FileDown, FileText, MapPin } from "lucide-react";
 import { WafDemo } from "@/components/hero/waf-demo";
 import { useUiMode } from "@/components/providers/ui-mode-provider";
 import { LiveClock } from "@/components/ui/live-clock";
@@ -56,12 +56,20 @@ export function HeroSection() {
 
             <a
               href={SITE_CONFIG.resumePath}
-              download
+              download="Gedion-Aschalew-CV.pdf"
               className="inline-flex items-center justify-center gap-2 rounded-lg border border-border-strong bg-surface-solid px-5 py-2.5 text-sm font-medium text-fg transition-colors hover:border-accent/60 hover:text-accent"
             >
               <FileDown className="h-4 w-4" aria-hidden="true" />
               <span>{copy.downloadCv}</span>
             </a>
+
+            <Link
+              href="/resume"
+              className="inline-flex items-center justify-center gap-1.5 rounded-lg px-3 py-2.5 font-mono text-xs font-medium text-fg-muted transition-colors hover:text-accent"
+            >
+              <FileText className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>View CV</span>
+            </Link>
           </div>
 
           <div className="flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-border/80 pt-5 font-mono text-xs text-fg-muted">

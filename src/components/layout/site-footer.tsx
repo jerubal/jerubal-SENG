@@ -12,7 +12,7 @@ export function SiteFooter() {
   const { open } = useCommandMenu();
 
   return (
-    <footer className="border-t border-border bg-bg/90">
+    <footer className="border-t border-border bg-bg/90 print:hidden">
       <div className="mx-auto flex max-w-[1280px] flex-col gap-6 px-4 py-10 sm:px-6 md:flex-row md:items-center md:justify-between md:px-8">
         <div className="min-w-0 space-y-2">
           <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
